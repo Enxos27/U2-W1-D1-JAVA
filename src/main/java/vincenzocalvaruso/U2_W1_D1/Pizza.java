@@ -1,0 +1,43 @@
+package vincenzocalvaruso.U2_W1_D1;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Pizza extends MenuItem {
+    private List<Topping> toppings = new ArrayList<>();
+
+    public Pizza(String nome, int calorie, double prezzo) {
+        super(nome, calorie, prezzo);
+    }
+
+    public void addTopping(Topping topping) {
+        this.toppings.add(topping);
+    }
+
+    public void makeXL(boolean isXL) {
+        if (isXL) {
+            this.setNome(getNome() + "(XL)");
+            this.setPrezzo(getPrezzo() + 3);
+            this.setCalorie((int) (getCalorie() + 110.20));
+        }
+    }
+
+    public int getTotaleCalorie() {
+        // Inizio dalle calorie base della pizza (es. 1104 della margherita)
+        int totale = super.getCalorie();
+
+        // Ciclo i topping e sommo le loro calorie
+        for (Topping t : toppings) {
+            totale += t.getCalorie();
+        }
+        return totale;
+    }
+
+    public double getTotalePrezzo() {
+        double totale = super.getPrezzo();
+        for (Topping t : toppings) {
+            totale += t.getPrezzo();
+        }
+        return totale;
+    }
+}
