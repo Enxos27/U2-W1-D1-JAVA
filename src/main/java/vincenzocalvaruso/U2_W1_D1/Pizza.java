@@ -33,8 +33,12 @@ public class Pizza extends MenuItem {
         return totale;
     }
 
-    public double getTotalePrezzo() {
+    @Override
+    public double getPrezzo() {
+        // Uso super.getPrezzo() per prendere il costo base della pizza (es. 4.99)
         double totale = super.getPrezzo();
+
+        // Sommo i prezzi dei singoli topping
         for (Topping t : toppings) {
             totale += t.getPrezzo();
         }

@@ -13,11 +13,12 @@ public class U2W1D1Application {
         AnnotationConfigApplicationContext ctx = new AnnotationConfigApplicationContext(U2W1D1Application.class);
         Menu menu = ctx.getBean(Menu.class);
 
+        System.out.println();
         System.out.println("******* MENU *******");
         System.out.println();
         System.out.println("-------- Pizzas --------");
         menu.getPizzas().forEach(p -> {
-            System.out.println(p.getNome() + " - Cal: " + p.getTotaleCalorie() + " - Price: " + p.getTotalePrezzo());
+            System.out.println(p.getNome() + " - Cal: " + p.getTotaleCalorie() + " - Price: " + p.getPrezzo());
         });
         System.out.println();
         System.out.println("-------- Toppings --------");

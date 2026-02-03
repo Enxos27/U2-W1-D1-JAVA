@@ -2,8 +2,10 @@ package vincenzocalvaruso.U2_W1_D1;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.PropertySource;
 
 @Configuration
+@PropertySource("classpath:application.properties")
 public class PizzeriaConfig {
 
     //------------------- Topping Beans -------------------
@@ -120,14 +122,11 @@ public class PizzeriaConfig {
         completo.getPizzas().add(salamiAndPotatoPizza(pizzaMargherita()));
         completo.getPizzas().add(margheritaXLBean(pizzaMargherita()));
         completo.getPizzas().add(salamiPotatoXLBean(pizzaMargherita()));
-
-        System.out.println("------------------- Toppings -------------------");
         completo.getToppings().add(prosciuttoBean());
         completo.getToppings().add(onionsBean());
         completo.getToppings().add(salamiBean());
         completo.getToppings().add(cheesessBean());
         completo.getToppings().add(pinapplesBean());
-        System.out.println("------------------- Drinks -------------------");
         completo.getDrinks().add(colaBean());
         completo.getDrinks().add(ceresBean());
         completo.getDrinks().add(JegeBombBean());
