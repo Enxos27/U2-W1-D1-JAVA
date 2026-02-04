@@ -32,4 +32,10 @@ public class Ordine {
         totaleOrdine += (numeroCoperti * costoCoperto);
         return totaleOrdine;
     }
+
+    public void controllaCapienza() {
+        if (this.numeroCoperti > tavolo.getNumeroCopertiMax()) {
+            throw new IllegalArgumentException("Tavolo troppo piccolo!");
+        }
+    }
 }
