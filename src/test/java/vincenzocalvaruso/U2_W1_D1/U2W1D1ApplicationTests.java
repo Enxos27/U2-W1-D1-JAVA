@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class U2W1D1ApplicationTests {
     @Value("${costo.coperto}")
     private double prezzoCoperto;
-    
+
     @Test
     void testPrezzoMargherita() {
         // 1. Creo la pizza
@@ -25,7 +25,7 @@ class U2W1D1ApplicationTests {
     @Test
     void testTotaleOrdine() {
         // 1. Creo la pizza
-        Tavolo t = new Tavolo(1, 4, StatoTavolo.LIBERO);
+        Tavolo t = new Tavolo(1L, 4, StatoTavolo.LIBERO);
         // 2. Creo l'ordine
         Ordine o = new Ordine(prezzoCoperto);
         // 3. Imposto tavolo, coperti e item ordinati
@@ -40,7 +40,7 @@ class U2W1D1ApplicationTests {
     @Test
     void testCambioStatoTavolo() {
         // 1. Creo un Tavolo inizialmente LIBERO
-        Tavolo t = new Tavolo(1, 4, StatoTavolo.LIBERO);
+        Tavolo t = new Tavolo(1L, 4, StatoTavolo.LIBERO);
 
         // 2. Cambio lo stato del tavolo 't' in OCCUPATO usando il setter
         t.setStatoTavolo(StatoTavolo.OCCUPATO);
@@ -58,7 +58,7 @@ class U2W1D1ApplicationTests {
     })
     void testTotaleOrdineParametrizzato(int numCoperti, double costoCop, double prezzoPiz, double totaleAtteso) {
         // 1. Creo un tavolo
-        Tavolo t = new Tavolo(1, 10, StatoTavolo.LIBERO);
+        Tavolo t = new Tavolo(1L, 10, StatoTavolo.LIBERO);
 
         // 2. Creo l'ordine
         Ordine o = new Ordine(costoCop);
@@ -74,7 +74,7 @@ class U2W1D1ApplicationTests {
     @Test
     void testEccezioneCopertiEccessivi() {
         // 1. Creo tavolo da 4 posti
-        Tavolo t = new Tavolo(1, 4, StatoTavolo.LIBERO);
+        Tavolo t = new Tavolo(1L, 4, StatoTavolo.LIBERO);
 
         // 2. Creo ordine e setto 5 coperti
         Ordine o = new Ordine(prezzoCoperto);

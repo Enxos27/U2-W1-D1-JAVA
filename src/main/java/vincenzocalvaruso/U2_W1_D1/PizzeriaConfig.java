@@ -11,7 +11,6 @@ public class PizzeriaConfig {
     //------------------- Topping Beans -------------------
     @Bean
     public Topping prosciuttoBean() {
-        // Ordine: "Nome", Calorie, Prezzo
         return new Topping("Ham", 35, 0.99);
     }
 
@@ -40,8 +39,7 @@ public class PizzeriaConfig {
         return new Topping("Salami", 86, 0.99);
     }
 
-//------------------- Drink Beans -------------------
-
+    //------------------- Drink Beans -------------------
     @Bean
     public Drink colaBean() {
         return new Drink("Cola cola", 140, 1.50);
@@ -57,38 +55,39 @@ public class PizzeriaConfig {
         return new Drink("JegerBomb", 210, 8.00);
     }
 
-    //------------------- Pizze Beans -------------------
+    //------------------- Pizza Beans -------------------
     @Bean
     public Pizza pizzaMargherita() {
         return new Pizza("Pizza Margherita", 1104, 4.99);
     }
 
-    public Pizza pizzaDoubleCheese(Pizza pizzaMargherita) {
+    @Bean
+    public Pizza pizzaDoubleCheese(Pizza pizzaMargherita, Topping cheesessBean) {
         Pizza p = new Pizza("Pizza Margherita con doppia mozzarella", pizzaMargherita.getCalorie(), pizzaMargherita.getPrezzo());
-        p.addTopping(cheesessBean());
+        p.addTopping(cheesessBean);
         return p;
     }
 
     @Bean
-    public Pizza hawaiianPizza(Pizza pizzaMargherita) {
+    public Pizza hawaiianPizza(Pizza pizzaMargherita, Topping prosciuttoBean, Topping pinapplesBean) {
         Pizza p = new Pizza("Hawaiian Pizza", pizzaMargherita.getCalorie(), pizzaMargherita.getPrezzo());
-        p.addTopping(prosciuttoBean());
-        p.addTopping(pinapplesBean());
+        p.addTopping(prosciuttoBean);
+        p.addTopping(pinapplesBean);
         return p;
     }
 
     @Bean
-    public Pizza salamiPizza(Pizza pizzaMargherita) {
+    public Pizza salamiPizza(Pizza pizzaMargherita, Topping salamiBean) {
         Pizza p = new Pizza("Salami Pizza", pizzaMargherita.getCalorie(), pizzaMargherita.getPrezzo());
-        p.addTopping(salamiBean());
+        p.addTopping(salamiBean);
         return p;
     }
 
     @Bean
-    public Pizza salamiAndPotatoPizza(Pizza pizzaMargherita) {
+    public Pizza salamiAndPotatoPizza(Pizza pizzaMargherita, Topping salamiBean, Topping patatineBean) {
         Pizza p = new Pizza("Salami and Fried Potato Pizza", pizzaMargherita.getCalorie(), pizzaMargherita.getPrezzo());
-        p.addTopping(salamiBean());
-        p.addTopping(patatineBean());
+        p.addTopping(salamiBean);
+        p.addTopping(patatineBean);
         return p;
     }
 
@@ -100,36 +99,58 @@ public class PizzeriaConfig {
     }
 
     @Bean
-    public Pizza salamiPotatoXLBean(Pizza pizzaMargherita) {
-        // Uso il nome originale e poi makeXL aggiungerà solo il:  "(XL)"
+    public Pizza salamiPotatoXLBean(Pizza pizzaMargherita, Topping salamiBean, Topping patatineBean) {
         Pizza xl = new Pizza("Salami and Fried Potato Pizza", pizzaMargherita.getCalorie(), pizzaMargherita.getPrezzo());
-        xl.addTopping(salamiBean());
-        xl.addTopping(patatineBean());
+        xl.addTopping(salamiBean);
+        xl.addTopping(patatineBean);
         xl.makeXL(true);
         return xl;
     }
 
-    //------------------- Menù Beans -------------------
-
+    //------------------- Menù Bean -------------------
     @Bean
-    public Menu getMenu() {
+    public Menu getMenu(
+            Pizza pizzaMargherita,
+            Pizza pizzaDoubleCheese,
+            Pizza hawaiianPizza,
+            Pizza salamiPizza,
+            Pizza salamiAndPotatoPizza,
+            Pizza margheritaXLBean,
+            Pizza salamiPotatoXLBean,
+            Topping prosciuttoBean,
+            Topping onionsBean,
+            Topping salamiBean,
+            Topping cheesessBean,
+            Topping pinapplesBean,
+            Topping patatineBean,
+            Drink colaBean,
+            Drink ceresBean,
+            Drink JegeBombBean
+    ) {
         Menu completo = new Menu();
 
-        completo.getPizzas().add(pizzaMargherita());
-        completo.getPizzas().add(pizzaDoubleCheese(pizzaMargherita()));
-        completo.getPizzas().add(salamiPizza(pizzaMargherita()));
-        completo.getPizzas().add(hawaiianPizza(pizzaMargherita()));
-        completo.getPizzas().add(salamiAndPotatoPizza(pizzaMargherita()));
-        completo.getPizzas().add(margheritaXLBean(pizzaMargherita()));
-        completo.getPizzas().add(salamiPotatoXLBean(pizzaMargherita()));
-        completo.getToppings().add(prosciuttoBean());
-        completo.getToppings().add(onionsBean());
-        completo.getToppings().add(salamiBean());
-        completo.getToppings().add(cheesessBean());
-        completo.getToppings().add(pinapplesBean());
-        completo.getDrinks().add(colaBean());
-        completo.getDrinks().add(ceresBean());
-        completo.getDrinks().add(JegeBombBean());
+        // Aggiunta Pizze
+        completo.getPizzas().add(pizzaMargherita);
+        completo.getPizzas().add(pizzaDoubleCheese);
+        completo.getPizzas().add(hawaiianPizza);
+        completo.getPizzas().add(salamiPizza);
+        completo.getPizzas().add(salamiAndPotatoPizza);
+        completo.getPizzas().add(margheritaXLBean);
+        completo.getPizzas().add(salamiPotatoXLBean);
+
+        // Aggiunta Toppings (importante per il salvataggio nel Runner)
+        completo.getToppings().add(prosciuttoBean);
+        completo.getToppings().add(onionsBean);
+        completo.getToppings().add(salamiBean);
+        completo.getToppings().add(cheesessBean);
+        completo.getToppings().add(pinapplesBean);
+        completo.getToppings().add(patatineBean);
+
+        // Aggiunta Drinks
+        completo.getDrinks().add(colaBean);
+        completo.getDrinks().add(ceresBean);
+        completo.getDrinks().add(JegeBombBean);
+
         return completo;
     }
 }
