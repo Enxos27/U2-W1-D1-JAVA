@@ -1,6 +1,7 @@
 package vincenzocalvaruso.U2_W1_D1;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.ManyToMany;
 import lombok.NoArgsConstructor;
 
@@ -10,7 +11,7 @@ import java.util.List;
 @Entity
 @NoArgsConstructor
 public class Pizza extends MenuItem {
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
     private List<Topping> toppings = new ArrayList<>();
 
     public Pizza(String nome, int calorie, double prezzo) {
